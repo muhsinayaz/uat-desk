@@ -287,7 +287,14 @@ function shrink(file, maxSide = 1280) {
       URL.revokeObjectURL(img.src);
       resolve(canvas.toDataURL('image/jpeg', 0.82));
     };
-    img.onerror = reject;
+    // If the browser cannot decode the image, keep the original file as it is.
+    img.onerror = () => {
+      URL.revokeObjectURL(img.src);
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    };
     img.src = URL.createObjectURL(file);
   });
 }

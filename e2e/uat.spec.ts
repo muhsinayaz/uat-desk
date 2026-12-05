@@ -1,8 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-// A 1x1 PNG, enough to exercise the screenshot pipeline.
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
 
 async function loadSample(page: Page) {
   await page.goto('/');
@@ -68,7 +66,9 @@ test('filters cases by status and search text', async ({ page }) => {
 
 test('attaches screenshots as evidence', async ({ page }) => {
   await loadSample(page);
-  await page.locator('#evidence-file').setInputFiles({ name: 'error.png', mimeType: 'image/png', buffer: PNG });
+  // A real screenshot of the page itself is a convenient, valid PNG.
+  const png = await page.screenshot();
+  await page.locator('#evidence-file').setInputFiles({ name: 'error.png', mimeType: 'image/png', buffer: png });
   await expect(page.getByRole('img', { name: 'error.png' })).toBeVisible();
   await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByRole('img', { name: 'error.png' })).toHaveCount(0);
