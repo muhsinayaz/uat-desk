@@ -1,0 +1,16 @@
+{
+  "name": "uat-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Run a user acceptance test session in the browser and produce a sign-off report.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

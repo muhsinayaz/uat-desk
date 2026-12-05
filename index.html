@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run a user acceptance test session in the browser: import cases from a spreadsheet, record results and evidence, and produce a sign-off report.">
+<title>UAT Desk</title>
+<link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='%230aac23' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top no-print">
+  <div class="brand"><span class="logo" aria-hidden="true">✓</span> UAT Desk <span class="sep">/</span> <span id="session-title"></span></div>
+  <nav aria-label="Main">
+    <a href="#/import">Cases</a>
+    <a href="#/run">Run</a>
+    <a href="#/progress">Progress</a>
+    <a href="#/signoff">Sign-off</a>
+  </nav>
+  <label class="tester">Tester <input id="tester" placeholder="Your name" autocomplete="name"></label>
+</header>
+<main></main>
+<footer class="no-print">Data stays in this browser. Nothing is uploaded. <a href="https://github.com/muhsinayaz/uat-desk">Source</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
