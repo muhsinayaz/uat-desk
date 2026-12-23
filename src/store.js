@@ -1,3 +1,5 @@
+import { STATUSES } from './model.js';
+
 // The whole session lives in one object, saved to localStorage after every change.
 const KEY = 'uat-desk:v1';
 
@@ -35,8 +37,12 @@ export function save(state) {
 }
 
 export function validateImported(data) {
-  if (!data || typeof data !== 'object' || !Array.isArray(data.cases) || typeof data.results !== 'object') {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.cases) || !data.results || typeof data.results !== 'object') {
     throw new Error('This file is not a UAT Desk session export.');
+  }
+  // The status ends up in markup, so only known values may pass.
+  for (const r of Object.values(data.results)) {
+    if (r?.status !== undefined && !STATUSES.includes(r.status)) throw new Error('This file has a result with an unknown status.');
   }
   return { ...emptyState(), ...data };
 }

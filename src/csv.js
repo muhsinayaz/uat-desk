@@ -1,5 +1,14 @@
 // CSV and tab-separated text, as exported from Excel, Jira or a test management tool, or pasted from a sheet.
 
+/** Excel on Turkish Windows often saves CSV as Windows-1254, so fall back to it when the bytes are not UTF-8. */
+export function decode(buffer) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+  } catch {
+    return new TextDecoder('windows-1254').decode(buffer);
+  }
+}
+
 /** Parse RFC 4180 text. The delimiter (tab, semicolon or comma) is detected from the first line. */
 export function parseTable(text) {
   const content = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;

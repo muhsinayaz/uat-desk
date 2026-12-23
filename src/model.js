@@ -55,7 +55,8 @@ export function openDefects(state) {
 
 /**
  * A suggested sign-off decision. The person signing decides; this is only a starting point.
- * Any open critical defect or unexecuted case blocks a plain "Go".
+ * An open critical defect, a defect without a severity or an unexecuted case means "No-go".
+ * Skipped cases were not checked, so they need a condition.
  */
 export function suggestDecision(state) {
   const s = summarize(state);
@@ -64,7 +65,10 @@ export function suggestDecision(state) {
   const critical = defects.filter((d) => d.result.severity === 'critical').length;
   if (critical > 0) return { decision: 'no-go', reason: `${critical} critical defect${critical > 1 ? 's are' : ' is'} open.` };
   if (s.counts['not-run'] > 0) return { decision: 'no-go', reason: `${s.counts['not-run']} case${s.counts['not-run'] > 1 ? 's have' : ' has'} not been run.` };
+  const unrated = defects.filter((d) => !d.result.severity).length;
+  if (unrated > 0) return { decision: 'no-go', reason: `${unrated} failed or blocked case${unrated > 1 ? 's have' : ' has'} no severity yet.` };
   if (defects.length > 0) return { decision: 'go-with-conditions', reason: `${defects.length} non-critical defect${defects.length > 1 ? 's are' : ' is'} open.` };
+  if (s.counts.skipped > 0) return { decision: 'go-with-conditions', reason: `${s.counts.skipped} case${s.counts.skipped > 1 ? 's were' : ' was'} skipped.` };
   return { decision: 'go', reason: 'All cases were run and none is failed or blocked.' };
 }
 

@@ -61,8 +61,10 @@ The sign-off page suggests a decision from the results. The person signing makes
 |---|---|
 | A critical defect is open | No-go |
 | Some cases have not been run | No-go |
+| A failed or blocked case has no severity | No-go |
 | Only non-critical defects are open | Go with conditions |
-| Everything ran, nothing failed or blocked | Go |
+| Nothing failed, but some cases were skipped | Go with conditions |
+| Everything ran, nothing failed, blocked or skipped | Go |
 
 ## Limits
 
@@ -90,7 +92,7 @@ The sample cases come from the example project in
 automated Playwright tests. The two cover the same criteria from both sides: automated checks in CI, and the
 business user's own check before go-live.
 
-Most of the code was written with Claude Code and reviewed by me.
+Most of the code was written with Claude Code.
 
 ## License
 

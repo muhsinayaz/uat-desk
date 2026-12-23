@@ -1,4 +1,4 @@
-import { FIELDS, guessMapping, parseTable, toCases, toCsv } from './csv.js';
+import { FIELDS, decode, guessMapping, parseTable, toCases, toCsv } from './csv.js';
 import { DECISION_LABEL, SEVERITIES, STATUSES, STATUS_LABEL, byGroup, openDefects, resultRows, statusOf, suggestDecision, summarize } from './model.js';
 import { SAMPLE_TSV } from './sample.js';
 import { emptyState, load, save, validateImported } from './store.js';
@@ -507,7 +507,7 @@ document.addEventListener('change', async (event) => {
   if (el.id === 'filter-group') filter.group = el.value;
   else if (el.id === 'filter-status') filter.status = el.value;
   else if (el.name === 'decision') state.signoff.decision = el.value;
-  else if (el.id === 'file' && el.files[0]) return startDraft(await el.files[0].text());
+  else if (el.id === 'file' && el.files[0]) return startDraft(decode(await el.files[0].arrayBuffer()));
   else if (el.id === 'evidence-file') return addEvidence(el.files);
   else if (el.id === 'import-json' && el.files[0]) {
     try {
