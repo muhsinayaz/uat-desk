@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { guessMapping, parseTable, toCases, toCsv } from '../src/csv.js';
-import { SAMPLE_TSV } from '../src/sample.js';
+import { SAMPLE } from '../src/sample.js';
 
 test('pasted Excel rows: tabs, quoted multi-line cells', () => {
   const text = 'Id\tTitle\tSteps\tExpected result\nTC-1\tSign in\t"1. Open\n2. Sign in"\tHome page\n';
@@ -32,7 +32,7 @@ test('no title header: first unmapped column is used', () => {
 });
 
 test('sample cases parse completely', () => {
-  const { rows } = parseTable(SAMPLE_TSV);
+  const { rows } = parseTable(SAMPLE.en.tsv);
   const { cases, warnings } = toCases(rows, guessMapping(rows[0]));
   assert.equal(cases.length, 12);
   assert.equal(warnings.length, 0);

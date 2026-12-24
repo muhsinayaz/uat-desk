@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Run a user acceptance test session in the browser: import cases from a spreadsheet, record results and evidence, and produce a sign-off report.">
+<meta name="description" content="Review test cases with stakeholders before the build, catch missing requirements, run the acceptance test and produce a sign-off report. Everything stays in the browser.">
 <title>UAT Desk</title>
 <link rel="stylesheet" href="src/styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='%230aac23' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top no-print">
-  <div class="brand"><span class="logo" aria-hidden="true">✓</span> UAT Desk <span class="sep">/</span> <span id="session-title"></span></div>
-  <nav aria-label="Main">
-    <a href="#/import">Cases</a>
-    <a href="#/run">Run</a>
-    <a href="#/progress">Progress</a>
-    <a href="#/signoff">Sign-off</a>
+  <div class="brand"><span class="logo" aria-hidden="true">✓</span> UAT Desk <span class="sep">/</span> <a href="#/sessions" id="session-title"></a><span aria-hidden="true">▾</span></div>
+  <nav aria-label="Main" data-i18n-label="Main">
+    <a href="#/import" data-i18n="Cases">Cases</a>
+    <a href="#/review" data-i18n="Review">Review</a>
+    <a href="#/run" data-i18n="Run">Run</a>
+    <a href="#/points" data-i18n="Open points">Open points</a>
+    <a href="#/progress" data-i18n="Progress">Progress</a>
+    <a href="#/signoff" data-i18n="Sign-off">Sign-off</a>
   </nav>
-  <label class="tester">Tester <input id="tester" placeholder="Your name" autocomplete="name"></label>
+  <label class="tester"><span data-i18n="Tester">Tester</span> <input id="tester" placeholder="Your name" autocomplete="name"></label>
+  <div class="langs" role="group" aria-label="Language" data-i18n-label="Language">
+    <button type="button" data-lang="tr" lang="tr" title="Türkçe">TR</button>
+    <button type="button" data-lang="en" lang="en" title="English">EN</button>
+  </div>
 </header>
 <main></main>
-<footer class="no-print">Data stays in this browser. Nothing is uploaded. <a href="https://github.com/muhsinayaz/uat-desk">Source</a></footer>
+<footer class="no-print"><span data-i18n="Data stays in this browser. Nothing is uploaded.">Data stays in this browser. Nothing is uploaded.</span> <a href="https://github.com/muhsinayaz/uat-desk" data-i18n="Source">Source</a></footer>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>

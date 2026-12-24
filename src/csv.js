@@ -1,4 +1,5 @@
 // CSV and tab-separated text, as exported from Excel, Jira or a test management tool, or pasted from a sheet.
+import { t } from './i18n.js';
 
 /** Excel on Turkish Windows often saves CSV as Windows-1254, so fall back to it when the bytes are not UTF-8. */
 export function decode(buffer) {
@@ -93,7 +94,7 @@ export function toCases(rows, mapping, hasHeader = true) {
     if (!title) return;
     let id = get('id') || `TC-${String(cases.length + 1).padStart(3, '0')}`;
     if (seen.has(id)) {
-      warnings.push(`Row ${i + (hasHeader ? 2 : 1)}: id ${id} appears twice; the second one was renamed.`);
+      warnings.push(t('Row {row}: id {id} appears twice; the second one was renamed.', { row: i + (hasHeader ? 2 : 1), id }));
       let n = 2;
       while (seen.has(`${id}-${n}`)) n++;
       id = `${id}-${n}`;
@@ -116,7 +117,9 @@ export function toCases(rows, mapping, hasHeader = true) {
 /** Write rows as CSV that Excel opens correctly: UTF-8 with BOM, quoted where needed. */
 export function toCsv(rows, delimiter = ',') {
   const quote = (value) => {
-    const s = value == null ? '' : String(value);
+    let s = value == null ? '' : String(value);
+    // Excel runs text that starts like a formula. An apostrophe in front keeps it text; plain numbers stay numbers.
+    if (/^\s*[=+\-@]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) s = `'${s}`;
     return /["\r\n]/.test(s) || s.includes(delimiter) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return '﻿' + rows.map((r) => r.map(quote).join(delimiter)).join('\r\n') + '\r\n';

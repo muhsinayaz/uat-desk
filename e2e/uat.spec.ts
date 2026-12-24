@@ -105,14 +105,12 @@ test('exports a session, starts over and imports it back', async ({ page }) => {
   await page.getByRole('button', { name: 'Export session' }).click();
   const path = await (await download).path();
 
-  // Erasing needs a second click, so one stray click cannot lose a session.
   await page.getByRole('button', { name: 'Start a new session' }).click();
-  await page.getByRole('button', { name: 'Click again to erase this session' }).click();
-  await expect(page.getByRole('status')).toHaveText('Started a new, empty session.');
+  await expect(page.getByRole('status')).toContainText('New session started.');
   await page.getByRole('button', { name: 'Try with sample cases' }).click();
   await page.getByRole('button', { name: 'Import 12 cases' }).click();
   await page.getByRole('link', { name: 'Sign-off' }).click();
   await page.locator('#import-json').setInputFiles(path);
   await expect(page.getByRole('status')).toHaveText('Session imported: 12 cases.');
-  await expect(page.locator('.facts')).toContainText('Blocked1');
+  await expect(page.locator('.report-head .facts')).toContainText('Blocked1');
 });
